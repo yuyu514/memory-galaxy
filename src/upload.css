@@ -1,0 +1,414 @@
+/* =========================================
+   共振页 (Match Page) 专属样式
+   ========================================= */
+.match-body {
+  background: #09090b;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.match-header {
+  padding: 2rem 4vw;
+  width: 100%;
+}
+
+.back-link {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.65rem;
+  color: #6f6f7c;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.back-link:hover { color: #fff; }
+
+.match-main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6vw;
+  align-items: center;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2rem 4vw 6rem;
+}
+
+/* 左侧图片区 */
+.match-visual {
+  width: 100%;
+  max-width: 500px;
+  justify-self: end;
+}
+
+.dropzone {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4/5;
+  background: #111113;
+  border: 1px dashed #35353d;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dropzone:hover {
+  border-color: #7a8cff;
+  background: #151518;
+}
+
+.plus-icon {
+  font-size: 2rem;
+  color: #6f6f7c;
+  font-weight: 300;
+  margin-bottom: 1rem;
+}
+
+.empty-state p {
+  font-size: 1.1rem;
+  color: #d1d1d6;
+  margin-bottom: 0.4rem;
+}
+
+.empty-state span {
+  font-size: 0.85rem;
+  color: #6f6f7c;
+}
+
+.image-preview {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  z-index: 2;
+}
+
+/* 拾取颜色预览框 */
+.color-extraction {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(14, 14, 16, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 1rem 1.5rem;
+  border-radius: 16px;
+  z-index: 10;
+  width: 85%;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+.color-label {
+  font-size: 0.7rem;
+  color: #8b8b98;
+  margin-bottom: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.color-palette {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.palette-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.color-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.color-name {
+  font-size: 0.8rem;
+  color: #d1d1d6;
+}
+
+/* 右侧表单区 */
+.match-form {
+  width: 100%;
+  max-width: 480px;
+  justify-self: start;
+}
+
+.form-heading {
+  font-weight: 400;
+  font-size: clamp(1.8rem, 2.5vw, 2.4rem);
+  color: #fff;
+  margin-bottom: 3rem;
+  letter-spacing: -0.02em;
+}
+
+.input-section {
+  margin-bottom: 3rem;
+}
+
+.section-label {
+  display: block;
+  font-size: 0.75rem;
+  color: #8b8b98;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.5rem;
+}
+
+.sub-label {
+  font-size: 0.9rem;
+  color: #6f6f7c;
+  margin-bottom: 1.5rem;
+  font-style: italic;
+}
+
+.hint {
+  text-transform: none;
+  font-style: italic;
+  color: #4a4a5a;
+}
+
+/* 情绪标签 */
+.mood-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.mood-btn {
+  background: transparent;
+  border: 1px solid #26262c;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  color: #b8b8c4;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.mood-btn:hover {
+  border-color: #4a4a5a;
+  background: rgba(255,255,255,0.02);
+}
+
+.mood-btn.active {
+  background: #fff;
+  border-color: #fff;
+  color: #000;
+}
+
+.minimal-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #26262c;
+  padding: 0.6rem 0;
+  color: #fff;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.minimal-input::placeholder {
+  color: #4a4a5a;
+  font-style: italic;
+}
+
+.minimal-input:focus {
+  outline: none;
+  border-bottom-color: #fff;
+}
+
+/* 记忆碎片交互 */
+.memory-fragments {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.fragment-item {
+  font-size: 1.05rem;
+  color: #8b8b98;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 0.5rem;
+}
+
+.fragment-plus {
+  font-family: monospace;
+  margin-right: 0.6rem;
+  color: #4a4a5a;
+  transition: color 0.3s ease;
+}
+
+.fragment-item:hover {
+  color: #e5e5ea;
+}
+
+.fragment-item:hover .fragment-plus {
+  color: #e5e5ea;
+}
+
+/* 点击后变成输入框的状态 */
+.fragment-item.active {
+  border-bottom-color: #26262c;
+  color: #fff;
+}
+
+.fragment-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 1.05rem;
+  outline: none;
+}
+
+.fragment-input::placeholder {
+  color: #4a4a5a;
+  font-style: italic;
+}
+
+/* 提交按钮 */
+.form-action {
+  margin-top: 4rem;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 1.2rem;
+  background: #fff;
+  color: #000;
+  border: none;
+  border-radius: 12px;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.3s ease;
+}
+
+.submit-btn:hover {
+  background: #e0e0e0;
+  transform: translateY(-2px);
+}
+
+.submit-btn:active {
+  transform: translateY(0);
+}
+
+/* 辅助类与响应式 */
+.hidden {
+  display: none !important;
+}
+
+@media (max-width: 900px) {
+  .match-main {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .match-visual {
+    justify-self: center;
+    max-width: 100%;
+  }
+  .match-form {
+    justify-self: center;
+  }
+}
+
+/* 1. 让暗黑页面的基础字体和背景生效，同时允许滚动 */
+body.match-body {
+  background: #09090b;
+  /* 主站的字体用的是 Inter，这里让它覆盖，不要用浏览器默认衬线体 */
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  color: #fff;
+  /* 主站默认 overflow: hidden 会锁定滚动，这里改成 auto */
+  overflow: auto; 
+}
+
+/* 2. 替换掉原有的像素字体，使用 Inter 并加重字重来模仿排版感 */
+.back-link,
+.submit-btn {
+  font-family: Inter, Arial, Helvetica, sans-serif; /* 覆盖掉 Press Start 2P */
+  font-weight: 800; /* 用极粗体来替代像素字的视觉分量 */
+  letter-spacing: 1px;
+}
+
+/* 3. 调整标题，让它看起来更像主站的排版 */
+.form-heading {
+  letter-spacing: -1.5px; /* 主站的极简大标题通常负字距 */
+}
+
+/* 4. 给图片上传区和表单加一层细腻的边框/圆角，呼应主站风格 */
+.minimal-input {
+  font-family: inherit;
+}
+
+/* =========================================
+   动态主色板（替代上传页原来的假颜色）
+   ========================================= */
+.color-extraction {
+  padding: 0.9rem 1rem;
+}
+
+.color-palette {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+  gap: 6px;
+}
+
+.palette-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 2px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.palette-item:hover {
+  transform: translateY(-2px);
+}
+
+.palette-item.is-selected {
+  border-color: #fff;
+}
+
+.color-dot {
+  display: block;
+  width: 100%;
+  height: 34px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.color-name {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.6rem;
+  line-height: 1.15;
+  color: #d1d1d6;
+  text-align: left;
+  padding: 0 2px;
+}
+
+.color-name small {
+  display: block;
+  font-size: 0.55rem;
+  color: #6f6f7c;
+}

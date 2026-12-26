@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find Resonance — Capture your moment</title>
+  <link rel="stylesheet" href="./src/style.css" />
+  <link rel="stylesheet" href="./src/upload.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+</head>
+
+<body class="match-body">
+
+  <header class="match-header">
+    <a href="index.html" class="back-link">← Back to Flow</a>
+  </header>
+
+  <main class="match-main">
+
+    <div class="match-visual">
+      <div class="dropzone" id="dropzone">
+        <input type="file" id="fileInput" accept="image/*" hidden>
+
+        <div class="empty-state" id="emptyState">
+          <div class="plus-icon">+</div>
+          <p>Drop a photo here</p>
+          <span>or click to browse</span>
+        </div>
+
+        <img id="imagePreview" class="image-preview hidden" alt="Your memory">
+
+        <div class="color-extraction hidden" id="colorFloat">
+          <p class="color-label">Picked from your photo</p>
+          <div class="color-palette" id="colorPalette"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="match-form">
+      <h1 class="form-heading">What was this moment?</h1>
+
+      <div class="input-section">
+        <label class="section-label">How did it feel?</label>
+        <div class="mood-tags">
+          <button type="button" class="mood-btn">Surprised</button>
+          <button type="button" class="mood-btn">Happy</button>
+          <button type="button" class="mood-btn">Not bad</button>
+          <button type="button" class="mood-btn">Chill</button>
+          <button type="button" class="mood-btn">Relax</button>
+          <button type="button" class="mood-btn">Nostalgic</button>
+          <button type="button" class="mood-btn">Miss</button>
+          <button type="button" class="mood-btn">Numb</button>
+          <button type="button" class="mood-btn add-other">+ Other</button>
+        </div>
+
+        <input type="text" id="otherMoodInput" class="minimal-input hidden" placeholder="Type your own feeling..." style="margin-top: 1rem;">
+      </div>
+
+      <div class="input-section">
+        <label class="section-label">Want to bring a little more?</label>
+
+        <div class="memory-fragments">
+          <div class="fragment-item" data-placeholder="A place...">
+            <span class="fragment-plus">＋</span> A place
+          </div>
+          <div class="fragment-item" data-placeholder="A song...">
+            <span class="fragment-plus">＋</span> A song
+          </div>
+          <div class="fragment-item" data-placeholder="A sound or smell...">
+            <span class="fragment-plus">＋</span> A sound or smell
+          </div>
+          <div class="fragment-item" data-placeholder="A movie...">
+            <span class="fragment-plus">＋</span> A movie
+          </div>
+          <div class="fragment-item" data-placeholder="Someone in mind...">
+            <span class="fragment-plus">＋</span> Someone in mind
+          </div>
+          <div class="fragment-item" data-placeholder="Words unsaid...">
+            <span class="fragment-plus">＋</span> A short sentence
+          </div>
+        </div>
+      </div>
+
+      <div class="form-action">
+        <button type="button" class="submit-btn" id="matchBtn">
+          FIND THE RESONANCE →
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+  import { extractDominantColors } from './src/colors.js';
+  import { saveUserPhoto, makePhotoId, compressImage } from './src/store.js';
+
+  const fileInput = document.getElementById('fileInput');
+  const dropzone = document.getElementById('dropzone');
+  const emptyState = document.getElementById('emptyState');
+  const imagePreview = document.getElementById('imagePreview');
+  const colorFloat = document.getElementById('colorFloat');
+  const colorPalette = document.getElementById('colorPalette');
+
+  let selectedColor = null;
+  let currentFile = null;
+
+  function renderColors(colors) {
+    colorPalette.innerHTML = '';
+    if (!colors || colors.length === 0) {
+      colorFloat.classList.add('hidden');
+      return;
+    }
+    colors.forEach((color, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'palette-item';
+      btn.dataset.hex = color.hex;
+      btn.innerHTML = `
+        <span class="color-dot" style="background:${color.hex}"></span>
+        <span class="color-name">${color.hex}<small>${color.percentage.toFixed(0)}%</small></span>
+      `;
+      if (idx === 0) {
+        btn.classList.add('is-selected');
+        selectedColor = color;
+      }
+      btn.addEventListener('click', (event) => {
+        event.stopPropagation();
+        colorPalette.querySelectorAll('.palette-item').forEach((el) => el.classList.remove('is-selected'));
+        btn.classList.add('is-selected');
+        selectedColor = color;
+      });
+      colorPalette.appendChild(btn);
+    });
+    colorFloat.classList.remove('hidden');
+  }
+
+  function processFile(file) {
+    if (!file || !file.type.startsWith('image/')) {
+      alert('请选择有效的图片文件');
+      return;
+    }
+    currentFile = file;
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const img = new Image();
+      img.onload = () => {
+        imagePreview.src = event.target.result;
+        imagePreview.classList.remove('hidden');
+        emptyState.classList.add('hidden');
+        colorFloat.classList.add('hidden');
+        selectedColor = null;
+        try {
+          const colors = extractDominantColors(img, 6);
+          setTimeout(() => renderColors(colors), 200);
+        } catch (err) {
+          console.error('主色提取失败', err);
+        }
+      };
+      img.onerror = () => { alert('图片加载失败'); colorFloat.classList.add('hidden'); };
+      img.src = event.target.result;
+    };
+    reader.onerror = () => alert('读取文件失败');
+    reader.readAsDataURL(file);
+  }
+
+  dropzone.addEventListener('click', (e) => {
+    if (e.target.tagName !== 'INPUT') fileInput.click();
+  });
+  fileInput.addEventListener('change', (e) => {
+    const file = e.target.files?.[0];
+    if (file) processFile(file);
+    fileInput.value = '';
+  });
+  dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('drag-over'); });
+  dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag-over'));
+  dropzone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropzone.classList.remove('drag-over');
+    const file = e.dataTransfer.files?.[0];
+    if (file) processFile(file);
+  });
+  window.addEventListener('dragover', (e) => e.preventDefault());
+  window.addEventListener('drop', (e) => e.preventDefault());
+
+  document.querySelectorAll('.mood-btn:not(.add-other)').forEach((btn) => {
+    btn.addEventListener('click', () => btn.classList.toggle('active'));
+  });
+  const otherBtn = document.querySelector('.add-other');
+  const otherMoodInput = document.getElementById('otherMoodInput');
+  otherBtn.addEventListener('click', () => {
+    otherBtn.classList.toggle('active');
+    if (otherBtn.classList.contains('active')) {
+      otherMoodInput.classList.remove('hidden');
+      otherMoodInput.focus();
+    } else {
+      otherMoodInput.classList.add('hidden');
+      otherMoodInput.value = '';
+    }
+  });
+
+  function activateFragment(el, placeholder) {
+    if (el.classList.contains('active')) return;
+    el.classList.add('active');
+    el.innerHTML = `<input type="text" class="fragment-input" placeholder="${placeholder}">`;
+    const input = el.querySelector('.fragment-input');
+    input.focus();
+    input.addEventListener('blur', () => {
+      if (!input.value.trim()) {
+        el.classList.remove('active');
+        const originalText = el.getAttribute('data-original');
+        el.innerHTML = `<span class="fragment-plus">＋</span> ${originalText}`;
+      }
+    });
+  }
+  document.querySelectorAll('.fragment-item').forEach((el) => {
+    el.setAttribute('data-original', el.textContent.replace('＋', '').trim());
+    el.addEventListener('click', () => activateFragment(el, el.dataset.placeholder));
+  });
+
+  const FRAG_KEYS = {
+    'A place': 'place',
+    'A song': 'song',
+    'A sound or smell': 'soundSmell',
+    'A movie': 'movie',
+    'Someone in mind': 'someone',
+    'A short sentence': 'sentence',
+  };
+
+  document.getElementById('matchBtn').addEventListener('click', async () => {
+    if (!currentFile) {
+      alert('Please upload a photo first');
+      return;
+    }
+    const moods = Array.from(document.querySelectorAll('.mood-btn.active:not(.add-other)'))
+      .map((b) => b.textContent.trim());
+    if (otherBtn.classList.contains('active') && otherMoodInput.value.trim()) {
+      moods.push(otherMoodInput.value.trim());
+    }
+    const fragments = {};
+    document.querySelectorAll('.fragment-item').forEach((el) => {
+      const input = el.querySelector('.fragment-input');
+      const val = input ? input.value.trim() : '';
+      if (!val) return;
+      const key = FRAG_KEYS[el.dataset.original];
+      if (key) fragments[key] = val;
+    });
+
+    const btn = document.getElementById('matchBtn');
+    btn.disabled = true;
+    btn.textContent = 'SAVING...';
+    try {
+      const dataUrl = await compressImage(currentFile, 1600, 0.82);
+      const dateStr = new Date().toISOString().slice(0, 10).replace(/-/g, '/');
+      const record = {
+        id: makePhotoId(),
+        title: 'MEMORY',
+        subtitle: dateStr,
+        src: dataUrl,
+        mood: moods,
+        fragments,
+        color: selectedColor?.hex || null,
+        createdAt: Date.now(),
+      };
+      await saveUserPhoto(record);
+      btn.textContent = 'SAVED ✓';
+      setTimeout(() => { window.location.href = 'index.html#gallery'; }, 700);
+    } catch (err) {
+      console.error(err);
+      alert('保存失败: ' + err.message);
+      btn.disabled = false;
+      btn.textContent = 'FIND THE RESONANCE →';
+    }
+  });
+</script>
+</body>
+</html>

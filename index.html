@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f5f2" />
+    <meta name="description" content="Halvor Rygg — an immersive spherical photography gallery." />
+    <title>Memory Galaxy</title>
+   
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="site-header">
+        <a class="wordmark" href="#gallery" data-home aria-label="Halvor Rygg, back to gallery">Hi, Ziang</a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="#gallery" data-home class="nav-link is-active">GALLERY</a>
+          <button type="button" class="nav-link" id="works-link">ALBUM</button>
+          <button type="button" class="nav-link" id="info-link">INFO</button>\
+          <button type="button" class="nav-link" id="led-link" aria-pressed="false" title="连接 Arduino RGB LED">
+            <span class="led-dot" id="led-dot" aria-hidden="true"></span><span id="led-label">LED</span>
+        </button>
+          <a class="nav-link" href="./upload.html">UPLOAD</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="gallery-view" id="gallery-view" aria-label="Interactive spherical photography gallery">
+          <div id="sphere" class="sphere"></div>
+          <div class="edge-shade"></div>
+          <div class="center-mark" aria-hidden="true">
+            <span>MEMORY GALAXY</span>
+          </div>
+          <div class="drag-hint"><span class="drag-arrows"></span> DRAG TO EXPLORE <span class="hint-divider">/</span> CLICK TO OPEN <span class="drag-arrows"></span></div>
+          <footer class="gallery-footer">
+            <p>Upload a photo · Choose an emotion · Find a meteor with a similar spectrum, but a different orbit.</p>
+          </footer>
+        </section>
+
+        <section class="detail-view" id="detail-view" aria-label="Selected photograph" aria-hidden="true">
+          <div class="detail-bg" id="detail-bg"></div>
+
+          <div class="carousel" id="carousel"></div>
+
+          <aside class="meta-panel" id="meta-panel" aria-hidden="true">
+            <div class="meta-inner">
+              <header class="meta-head">
+                <h1 id="project-title"></h1>
+                <p id="project-subtitle"></p>
+              </header>
+
+              <div class="project-colors" id="project-colors"></div>
+
+              <div class="project-moods" id="project-moods"></div>
+              <ul class="project-fragments" id="project-fragments"></ul>
+            </div>
+          </aside>
+
+          <div class="slide-counter" aria-live="polite"><span id="current-number">01</span><span class="counter-rule"></span><span>30</span></div>
+          <div class="carousel-controls">
+            <button type="button" id="previous-button" aria-label="Previous photograph"><span>←</span> PREVIOUS</button>
+            <button type="button" id="project-button">VIEW PROJECT <span>↗</span></button>
+            <button type="button" id="delete-button" aria-label="Delete this photo" hidden>DELETE <span>×</span></button>
+            <button type="button" id="close-button" aria-label="Close detail and return to spherical gallery">CLOSE <span>×</span></button>
+            <button type="button" id="next-button" aria-label="Next photograph">NEXT <span>→</span></button>
+          </div>
+        </section>
+      </main>
+
+      <dialog class="info-dialog" id="info-dialog">
+        <button class="dialog-close" id="info-close" type="button" aria-label="Close information">CLOSE ×</button>
+        <span class="eyebrow">MEMORY GALAXY / ARCHIVE</span>
+        <h2>Everyday moments,<br />seen differently.</h2>
+        <p>An interactive personal photo archive that turns memories into a rotating 3D sphere. Users can upload photos with locations, moods, songs, people, and personal notes, creating an immersive space to explore and revisit meaningful moments.</p>
+      </dialog>
+
+      <div class="loading-screen" id="loading-screen" aria-live="polite">
+        <div class="loader-wordmark">Memory Galaxy </div>
+        <div class="loader-line"><span id="loader-progress"></span></div>
+        <span class="loader-label">LOADING COLLECTED FRANGMENTS</span>
+
+        <div class="photo-context-menu" id="photo-context-menu" hidden></div>
+
+      </div>
+    </div>
+    
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.180.0/build/three.module.js"
+        }
+      }
+    </script>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
